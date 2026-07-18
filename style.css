@@ -1,0 +1,66 @@
+/* Custom font mapping hooks */
+.font-serif-elegant { font-family: 'Cinzel', serif; }
+.font-script { font-family: 'Pinyon Script', cursive; }
+.font-sans-clean { font-family: 'Montserrat', sans-serif; }
+
+/* Elegant textured card background asset */
+.bg-lace {
+    background-color: #fdfbf7;
+    background-image: radial-gradient(#f3eee5 1px, transparent 0), radial-gradient(#f3eee5 1px, transparent 0);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+}
+
+/* Fallback background asset for location map layer */
+.map-bg {
+    background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80');
+}
+
+/* --- SIMPLE CREAM SEAL OVERLAY --- */
+
+#envelope-stage {
+    transition: transform 800ms cubic-bezier(0.2, 0.75, 0.2, 1), box-shadow 800ms ease;
+}
+
+#seal-button {
+    transform-origin: center bottom;
+}
+
+#seal-button.seal-press {
+    transform: scale(0.95);
+}
+
+#seal-button > div:last-child {
+    animation: sealPulse 2.8s ease-in-out infinite;
+}
+
+#seal-layer {
+    transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1), transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+#letter-card {
+    transform-origin: center center;
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+}
+
+#envelope-stage.is-open {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 54px rgba(110, 84, 40, 0.18);
+}
+
+#envelope-stage.is-open #seal-layer {
+    opacity: 0;
+    transform: translateY(20px) scale(0.86);
+    pointer-events: none;
+}
+
+#envelope-stage.is-open #letter-card {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+@keyframes sealPulse {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-6px) scale(1.02); }
+}
