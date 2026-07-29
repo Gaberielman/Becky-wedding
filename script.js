@@ -1,4 +1,3 @@
-// 1. 3D envelope reveal sequence
 let envelopeOpened = false;
 
 function triggerEnvelopeExplosion() {
@@ -33,54 +32,73 @@ function triggerEnvelopeExplosion() {
     }, 1400);
 }
 
-// 2. RSVP Overlay Form Control Modal Handlers
 function toggleModal(show) {
     const modal = document.getElementById('rsvp-modal');
+    document.body.classList.toggle('modal-open', show);
+
     if (show) {
         modal.classList.remove('hidden');
-        setTimeout(() => {
-            modal.classList.remove('opacity-0');
-        }, 10);
+        requestAnimationFrame(() => modal.classList.remove('opacity-0'));
     } else {
         modal.classList.add('opacity-0');
-        setTimeout(() => {
-            modal.classList.add('hidden');
-        }, 300);
+        setTimeout(() => modal.classList.add('hidden'), 300);
     }
 }
 
-// 3. Client Form Submission Handler
 function handleFormSubmit(e) {
     e.preventDefault();
-    alert("Thank you! Your RSVP response for Becky & Milton's wedding celebration has been recorded successfully.");
+    const form = e.target;
+    const name = form.querySelector('input[type="text"]').value.trim();
+    const message = name ? `Thank you, ${name}! Your RSVP has been received.` : 'Thank you! Your RSVP has been received.';
+    alert(message);
     toggleModal(false);
+    form.reset();
 }
 
-// 4. Targeted Live Countdown Engine Clock (Target Event: Sept 27, 2026)
 const weddingDate = new Date('September 27, 2026 10:00:00').getTime();
-
-const timerInterval = setInterval(function() {
+const timerInterval = setInterval(() => {
     const now = new Date().getTime();
     const distance = weddingDate - now;
 
-    // Standard structural mathematical conversion operations
     const days = Math.floor(distance / (1000 * 60 * 60 * 24));
     const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    // Apply exact values into UI components with string pad wrappers
     document.getElementById('days').innerText = String(days).padStart(2, '0');
     document.getElementById('hours').innerText = String(hours).padStart(2, '0');
     document.getElementById('minutes').innerText = String(minutes).padStart(2, '0');
     document.getElementById('seconds').innerText = String(seconds).padStart(2, '0');
 
-    // Terminate interval logic cleanly loop if target date passes
     if (distance < 0) {
         clearInterval(timerInterval);
-        document.getElementById('days').innerText = "00";
-        document.getElementById('hours').innerText = "00";
-        document.getElementById('minutes').innerText = "00";
-        document.getElementById('seconds').innerText = "00";
+        document.getElementById('days').innerText = '00';
+        document.getElementById('hours').innerText = '00';
+        document.getElementById('minutes').innerText = '00';
+        document.getElementById('seconds').innerText = '00';
     }
 }, 1000);
+
+const revealItems = Array.from(document.querySelectorAll('.reveal'));
+const storyDots = Array.from(document.querySelectorAll('.story-dot'));
+
+const revealOnScroll = () => {
+    const triggerBottom = window.innerHeight * 0.88;
+
+    revealItems.forEach((item, index) => {
+        const itemTop = item.getBoundingClientRect().top;
+        if (itemTop < triggerBottom) {
+            item.classList.add('is-visible');
+            if (storyDots[index]) {
+                storyDots[index].classList.add('active');
+            }
+        }
+    });
+};
+
+window.addEventListener('scroll', revealOnScroll, { passive: true });
+window.addEventListener('load', revealOnScroll);
+
+document.getElementById('enter-story')?.addEventListener('click', () => {
+    window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+});
